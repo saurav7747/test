@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101116" />
+    <title>Motion Studio — Make ideas move</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Motion Studio home">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>motion<span class="brand-light">studio</span></span>
+      </a>
+      <div class="topbar-meta">
+        <span class="version-pill"><span></span> V1 WORKSPACE</span>
+        <span class="topbar-note">Your idea, in motion.</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="intro">
+        <div class="eyebrow"><span class="eyebrow-line"></span> THE CREATIVE WORKFLOW, SIMPLIFIED</div>
+        <h1>Make ideas <span>move.</span></h1>
+        <p>Shape a brief. Prompt your favorite AI. Bring the motion back to life.</p>
+        <div class="workflow" aria-label="Workflow steps">
+          <div class="workflow-step active"><span>01</span> Brief</div>
+          <span class="workflow-connector"></span>
+          <div class="workflow-step"><span>02</span> Prompt</div>
+          <span class="workflow-connector"></span>
+          <div class="workflow-step"><span>03</span> Animate & export</div>
+        </div>
+      </section>
+
+      <section class="workspace" aria-label="Motion video workspace">
+        <div class="brief-panel panel">
+          <div class="panel-heading">
+            <div>
+              <div class="section-kicker">STEP 01 <span>—</span> CREATIVE BRIEF</div>
+              <h2>What are we making?</h2>
+            </div>
+            <span class="step-badge">01 / 03</span>
+          </div>
+
+          <label class="field-label" for="idea">Your video idea <span class="required">*</span></label>
+          <textarea id="idea" class="text-input idea-input" maxlength="1600" placeholder="A short, energetic explainer about how bees help a garden thrive..."></textarea>
+          <div class="input-caption"><span>Give it a subject, a feeling, or a story to tell.</span><span id="idea-count">0 / 1600</span></div>
+
+          <label class="field-label" for="transcript">Transcript or key lines <span class="optional">OPTIONAL</span></label>
+          <textarea id="transcript" class="text-input transcript-input" maxlength="3000" placeholder="Paste narration, dialogue, or the key points you want to include..."></textarea>
+
+          <div class="field-row">
+            <div class="field">
+              <label class="field-label" for="style">Visual direction</label>
+              <div class="select-wrap">
+                <select id="style" class="text-input">
+                  <option value="Bold, colorful 2D motion graphics">Bold & colorful</option>
+                  <option value="Minimal, elegant editorial motion design">Minimal & editorial</option>
+                  <option value="Playful, hand-drawn illustration style">Playful & hand-drawn</option>
+                  <option value="Sleek, cinematic 3D-inspired motion graphics">Cinematic & dimensional</option>
+                  <option value="Clean, high-contrast kinetic typography">Kinetic typography</option>
+                  <option value="Warm, friendly, soft-gradient illustration">Warm & friendly</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label class="field-label" for="format">Video format</label>
+              <div class="select-wrap">
+                <select id="format" class="text-input">
+                  <option value="portrait">Portrait · 9:16</option>
+                  <option value="landscape">Landscape · 16:9</option>
+                  <option value="square">Square · 1:1</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="field-row last-fields">
+            <div class="field">
+              <label class="field-label" for="duration">Approx. duration</label>
+              <div class="select-wrap">
+                <select id="duration" class="text-input">
+                  <option value="10">10 seconds</option>
+                  <option value="15" selected>15 seconds</option>
+                  <option value="30">30 seconds</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label class="field-label" for="audience">Made for</label>
+              <div class="select-wrap">
+                <select id="audience" class="text-input">
+                  <option>Social media</option>
+                  <option>Presentation</option>
+                  <option>Education</option>
+                  <option>Brand / product</option>
+                  <option>Personal project</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="prompt-actions">
+            <button id="generate-prompt" class="button button-primary">
+              <span class="sparkle" aria-hidden="true">✦</span> Build my AI prompt
+              <span class="button-arrow" aria-hidden="true">↗</span>
+            </button>
+            <span class="privacy-note"><span class="lock-icon" aria-hidden="true">◇</span> Your brief stays in this browser</span>
+          </div>
+
+          <div id="prompt-result" class="prompt-result" hidden>
+            <div class="result-heading">
+              <div><span class="result-dot"></span><span class="section-kicker">READY TO COPY</span></div>
+              <button id="copy-prompt" class="button button-copy">Copy prompt <span aria-hidden="true">▣</span></button>
+            </div>
+            <textarea id="prompt-output" class="prompt-output" readonly aria-label="Generated AI prompt"></textarea>
+            <p class="result-hint">Paste this into your AI coding assistant. Ask it to return the animation JSON, then load that JSON in the preview panel.</p>
+          </div>
+        </div>
+
+        <div class="preview-panel panel">
+          <div class="panel-heading preview-heading">
+            <div>
+              <div class="section-kicker">STEP 02 <span>—</span> PREVIEW STAGE</div>
+              <h2>See it come alive.</h2>
+            </div>
+            <span class="live-pill"><span></span> LIVE PREVIEW</span>
+          </div>
+
+          <div class="stage">
+            <div class="stage-glow"></div>
+            <canvas id="preview-canvas" aria-label="Animation preview canvas"></canvas>
+            <div id="stage-empty" class="stage-empty" hidden>
+              <span class="empty-orbit"><span></span><i></i></span>
+              <strong>Your stage is ready</strong>
+              <span>Load an animation spec to preview it.</span>
+            </div>
+            <span id="stage-format" class="stage-format">9:16</span>
+            <span class="stage-watermark">MOTION <b>STUDIO</b></span>
+          </div>
+
+          <div class="player-controls">
+            <button id="play-toggle" class="play-button" aria-label="Play preview"><span id="play-icon">▶</span></button>
+            <span id="current-time" class="time-readout">00:00</span>
+            <input id="timeline" class="timeline" type="range" min="0" max="6" step="0.01" value="0" aria-label="Preview timeline" />
+            <span id="total-time" class="time-readout muted">00:06</span>
+          </div>
+
+          <div class="code-heading">
+            <div>
+              <div class="section-kicker">STEP 03 <span>—</span> ANIMATION SPEC</div>
+              <h3>Paste your AI-generated JSON</h3>
+            </div>
+            <button id="load-example" class="text-button">Restore example</button>
+          </div>
+          <div class="code-editor-wrap">
+            <textarea id="spec-input" class="code-editor" spellcheck="false" aria-label="Animation JSON input"></textarea>
+            <span class="code-language">JSON</span>
+          </div>
+          <div class="editor-footer">
+            <span id="validation-message" class="validation-message" role="status">Example loaded — ready to preview.</span>
+            <button id="load-spec" class="button button-secondary">Load preview <span aria-hidden="true">→</span></button>
+          </div>
+          <div class="export-row">
+            <div class="export-copy"><span class="export-icon" aria-hidden="true">↓</span><span><strong>Looks good?</strong><small>Export a WebM video from your browser.</small></span></div>
+            <button id="export-video" class="button button-export">Render video <span aria-hidden="true">↗</span></button>
+          </div>
+          <div id="export-progress" class="export-progress" hidden><span></span></div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <span>BUILT FOR THE CURIOUS, THE CREATIVE, AND THE CODE-ADJACENT.</span>
+        <span>V1 · JSON animation specs only — no code is executed.</span>
+      </footer>
+    </main>
+    <script src="./app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#111114" />
+    <title>Motion Studio — V2</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Motion Studio home"><span class="brand-mark"><i></i><i></i><i></i></span><span>motion<span class="brand-light">studio</span></span></a>
+      <div class="top-actions">
+        <span class="save-state"><i></i><span id="save-state">All changes saved locally</span></span>
+        <button id="export-project" class="button button-quiet">Export project <span>↓</span></button>
+        <button id="import-project" class="button button-quiet">Import JSON <span>↥</span></button>
+        <input id="import-file" type="file" accept=".json,application/json" hidden />
+        <span class="version-pill">V2 EDITOR</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="top-layout">
+        <aside class="brief-panel panel">
+          <div class="panel-topline"><span class="kicker"><i class="kicker-dot"></i> CREATIVE DIRECTOR</span><span class="step-tag">01 / BRIEF</span></div>
+          <h1>Give your idea<br /><em>some motion.</em></h1>
+          <p class="lead">Shape the story. Get a sharper AI prompt. Fine-tune every frame yourself.</p>
+          <label for="idea" class="field-label">What is your video about?</label>
+          <textarea id="idea" class="field-input brief-idea" maxlength="1600" placeholder="A cinematic, uplifting story about the first light reaching a sleepy city..."></textarea>
+          <div class="field-foot"><span>Describe the audience, feeling, or story.</span><span id="idea-count">0 / 1600</span></div>
+          <label for="transcript" class="field-label">Transcript or key lines <span class="optional">OPTIONAL</span></label>
+          <textarea id="transcript" class="field-input brief-transcript" maxlength="3000" placeholder="Paste narration, dialogue, or key points..."></textarea>
+          <div class="brief-grid">
+            <label class="field-group"><span class="field-label">Art direction</span><select id="style" class="field-input">
+              <option value="Expressive editorial motion design with rich contrast, tactile shapes, and graceful transitions">Expressive editorial</option>
+              <option value="Playful, bold 2D illustration with lively shapes, punchy colors, and elastic movement">Playful & bold</option>
+              <option value="Minimal, premium design with purposeful negative space, delicate typography, and refined movement">Minimal & premium</option>
+              <option value="Kinetic typography with confident type, crisp graphic accents, and rhythmic cuts">Kinetic typography</option>
+              <option value="Warm, hand-crafted illustration with organic shapes, soft grain, and gentle easing">Warm & handmade</option>
+              <option value="Futuristic cinematic motion design with dimensional lighting, luminous accents, and deliberate camera movement">Cinematic & futuristic</option>
+            </select></label>
+            <label class="field-group"><span class="field-label">Canvas</span><select id="format" class="field-input">
+              <option value="portrait">Portrait · 9:16</option><option value="landscape">Landscape · 16:9</option><option value="square">Square · 1:1</option>
+            </select></label>
+            <label class="field-group"><span class="field-label">Duration</span><select id="duration" class="field-input"><option value="10">10 seconds</option><option value="15" selected>15 seconds</option><option value="30">30 seconds</option></select></label>
+            <label class="field-group"><span class="field-label">Audience</span><select id="audience" class="field-input"><option>Social media</option><option>Brand / product</option><option>Education</option><option>Presentation</option><option>Personal project</option></select></label>
+          </div>
+          <button id="generate-prompt" class="button button-main"><span>✦</span> Build a production-ready prompt <b>↗</b></button>
+          <div id="prompt-result" class="prompt-result" hidden>
+            <div class="prompt-title"><span><i></i> PROMPT READY</span><button id="copy-prompt" class="mini-button">Copy prompt</button></div>
+            <textarea id="prompt-output" class="prompt-output" readonly aria-label="Generated production prompt"></textarea>
+            <p>Paste into your AI coding assistant. Request JSON only, then import or paste the result below.</p>
+          </div>
+          <details class="quick-start"><summary>How the V2 workflow works</summary><p>Generate a detailed art-direction prompt, ask your AI for a compatible JSON animation project, then import or paste it in the editor. Or start from the example and build your animation directly here.</p></details>
+        </aside>
+
+        <section class="editor panel" aria-label="Animation editor">
+          <div class="editor-toolbar">
+            <div class="project-name"><span class="project-glyph">✳</span><div><strong id="project-title">Little Sparks</strong><small>UNTITLED PROJECT <span>·</span> LOCAL</small></div></div>
+            <div class="toolbar-center">
+              <button id="undo" class="icon-button" title="Undo (Ctrl+Z)" aria-label="Undo">↶</button>
+              <button id="redo" class="icon-button" title="Redo (Ctrl+Shift+Z)" aria-label="Redo">↷</button>
+              <span class="toolbar-divider"></span>
+              <button id="zoom-out" class="icon-button" title="Zoom out" aria-label="Zoom out">−</button><span id="zoom-label" class="zoom-label">100%</span><button id="zoom-in" class="icon-button" title="Zoom in" aria-label="Zoom in">+</button>
+            </div>
+            <div class="toolbar-right"><button id="play-toggle" class="button button-play"><span id="play-icon">▶</span> <span id="play-label">Preview</span></button><button id="render-video" class="button button-render">Render WebM <span>↗</span></button></div>
+          </div>
+
+          <div class="stage-and-inspector">
+            <div class="stage-column">
+              <div class="stage">
+                <div class="stage-grid"></div>
+                <canvas id="preview-canvas" aria-label="Editable animation canvas"></canvas>
+                <div id="stage-empty" class="stage-empty" hidden><span>✳</span><b>Your canvas is ready</b><small>Add a layer to start designing.</small></div>
+                <div class="stage-corner stage-size" id="stage-size">720 × 1280</div>
+                <div class="stage-corner stage-tip">DRAG ELEMENTS TO POSITION</div>
+              </div>
+              <div class="stage-controls">
+                <button id="step-back" class="small-icon" aria-label="Previous frame">|◀</button><button id="step-play" class="small-icon" aria-label="Play preview">▶</button><button id="step-forward" class="small-icon" aria-label="Next frame">▶|</button>
+                <span class="time-display" id="current-time">00:00.00</span>
+                <input id="playhead" type="range" min="0" max="6" step="0.01" value="0" aria-label="Timeline playhead" />
+                <span class="time-display time-total" id="total-time">00:06.00</span>
+                <span class="fps-badge" id="fps-badge">30 FPS</span>
+              </div>
+            </div>
+
+            <aside class="inspector">
+              <div class="inspector-tabs"><button id="layers-tab" class="inspector-tab active">Layers <span id="layer-count">0</span></button><button id="settings-tab" class="inspector-tab">Project</button></div>
+              <div id="layer-view" class="inspector-view">
+                <div class="layers-head"><span>SCENE LAYERS</span><button id="add-layer-menu" class="add-layer-button" title="Add a layer">＋</button></div>
+                <div id="layer-list" class="layer-list"></div>
+                <div id="empty-layers" class="empty-layers" hidden>Select a scene or add a layer.</div>
+                <div class="add-layer-options"><button data-add-layer="text">T <span>Text</span><b>+</b></button><button data-add-layer="rect"><span class="shape-square"></span><span>Shape</span><b>+</b></button><button data-add-layer="circle"><span class="shape-circle"></span><span>Circle</span><b>+</b></button></div>
+                <div id="inspector-fields" class="inspector-fields"></div>
+              </div>
+              <div id="project-view" class="inspector-view" hidden>
+                <div class="layers-head"><span>CANVAS SETTINGS</span></div>
+                <label class="setting-row">Project title<input id="setting-title" class="field-input" type="text" maxlength="60" /></label>
+                <label class="setting-row">Canvas width<input id="setting-width" class="field-input" type="number" min="240" max="1920" step="1" /></label>
+                <label class="setting-row">Canvas height<input id="setting-height" class="field-input" type="number" min="240" max="1920" step="1" /></label>
+                <label class="setting-row">Duration (seconds)<input id="setting-duration" class="field-input" type="number" min="1" max="30" step="0.5" /></label>
+                <label class="setting-row">Frame rate<select id="setting-fps" class="field-input"><option>24</option><option>25</option><option>30</option><option>60</option></select></label>
+                <p class="setting-note">Layer positions use canvas pixels. Drag elements directly on the preview to reposition them.</p>
+              </div>
+            </aside>
+          </div>
+
+          <section class="timeline-panel">
+            <div class="timeline-head"><div class="timeline-title"><span class="timeline-icon">◷</span><strong>Timeline</strong><span id="timeline-duration" class="timeline-duration">6.0s</span></div><div class="timeline-actions"><button id="duplicate-scene" class="mini-button">Duplicate scene</button><button id="add-scene" class="button button-small">＋ Add scene</button></div></div>
+            <div class="scene-strip" id="scene-strip"></div>
+            <div class="timeline-bottom"><span>SCENE TRACK</span><span>Click a scene to edit · Select a layer to adjust its motion</span><span id="scene-counter">SCENE 01 / 01</span></div>
+          </section>
+          <div class="render-progress" id="render-progress" hidden><span></span></div>
+        </section>
+      </section>
+
+      <section class="spec-panel panel">
+        <div class="spec-header">
+          <div><div class="panel-topline"><span class="kicker"><i class="kicker-dot"></i> IMPORT / EXPORT</span><span class="step-tag">JSON ANIMATION SPEC</span></div><h2>Bring your AI animation into the editor.</h2><p>Paste a valid V2 JSON project below, or import a .json file. All editing stays local in your browser.</p></div>
+          <div class="spec-buttons"><button id="restore-example" class="button button-quiet">Load example</button><button id="load-spec" class="button button-small">Apply JSON ↗</button></div>
+        </div>
+        <textarea id="spec-input" class="spec-input" spellcheck="false" aria-label="Animation JSON project"></textarea>
+        <div class="spec-footer"><span id="validation-message" role="status">V2 example loaded · ready to edit.</span><span>SAFE DECLARATIVE JSON · NO EXECUTABLE CODE</span></div>
+      </section>
+      <footer class="footer"><span>MOTION STUDIO V2 · STORY FIRST, MOTION ALWAYS.</span><span>Everything is saved on this device. Export JSON to keep a backup.</span></footer>
+    </main>
+    <script src="./app.js"></script>
+  </body>
+</html>
